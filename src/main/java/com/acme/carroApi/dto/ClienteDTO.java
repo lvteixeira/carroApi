@@ -12,7 +12,7 @@ public class ClienteDTO {
     private String cpf;
     private String cnpj;
 
-    ClienteDTO(Long id, SituacaoEnum situacao, String cpf, String cnpj) {
+    public ClienteDTO(Long id, SituacaoEnum situacao, String cpf, String cnpj) {
         this.id = id;
         this.situacao = situacao;
         this.cpf = cpf;
