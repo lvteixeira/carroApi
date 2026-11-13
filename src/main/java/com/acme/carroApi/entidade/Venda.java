@@ -29,6 +29,10 @@ public class Venda {
     @JoinColumn(name = "COMPRADOR")
     private Cliente comprador;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "CARRO")
+    private Carro carro;
+
     @Column(name = "SITUACAO")
     @Enumerated(EnumType.STRING)
     private SituacaoVendaEnum situacao;
