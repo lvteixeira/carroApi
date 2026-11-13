@@ -11,7 +11,8 @@ import java.util.List;
 
 @Repository
 public interface VendaDAO extends JpaRepository<Venda, Long> {
-    @Query("SELECT new com.acme.carroApi.dto.VendaDTO(v.id, v.vendedor.id, v.comprador.id, v.situacao) FROM Venda v "+
+    @Query("SELECT new com.acme.carroApi.dto.VendaDTO(v.id, v.vendedor.id, v.comprador.id, "+
+    "v.carro.id, v.situacao) FROM Venda v "+
     "WHERE v.situacao IS NOT NULL "+
     "AND v.situacao = :situacao")
     List<VendaDTO> listarVendasPorSituacao(SituacaoVendaEnum situacao);
