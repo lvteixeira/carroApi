@@ -1,0 +1,26 @@
+package com.acme.carroApi.dto;
+
+import com.acme.carroApi.constante.ErroEnum;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+public class ErroDTO {
+    private String status;
+    private String codigo;
+    private String descricao;
+
+    public ErroDTO(String status, String codigo, String descricao) {
+        this.status = status;
+        this.codigo = codigo;
+        this.descricao = descricao;
+    }
+
+    public ErroDTO(String message) {
+        ErroEnum e = ErroEnum.valueOf(message);
+        this.status = "ERRO";
+        this.codigo = e.getCodigo();
+        this.descricao = e.getDescricao();
+    }
+}
