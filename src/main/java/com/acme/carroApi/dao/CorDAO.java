@@ -6,6 +6,7 @@ import com.acme.carroApi.dto.CorDTO;
 import com.acme.carroApi.entidade.Cor;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -16,4 +17,11 @@ public interface CorDAO extends JpaRepository<Cor, CorEnum> {
     "WHERE c.situacao IS NOT NULL "+
     "AND c.situacao = :situacao")
     List<CorDTO> listarCoresPorSituacao(SituacaoEnum situacao);
+
+    @Query("SELECT c FROM Cor c "+
+    "WHERE c.situacao IS NOT NULL "+
+    "AND c.id = :id "+
+    "AND c.situacao = :situacao")
+    Cor buscarCorPorIdPorSituacao(@Param("id") CorEnum id,
+                                  @Param("situacao") SituacaoEnum situacao);
 }

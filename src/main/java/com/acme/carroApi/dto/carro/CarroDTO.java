@@ -19,7 +19,7 @@ public class CarroDTO {
     private Integer ano;
     private CorEnum cor;
     private Integer qtdPortas;
-    private Double km;
+    private Integer km;
     private CidadeUfEnum cidadeUf;
     private TipoCambioEnum tpCambio;
     private TipoCarroceriaEnum tpCarroceria;
@@ -31,7 +31,7 @@ public class CarroDTO {
 
     public CarroDTO(Long id, String modelo, FabricanteEnum fabricante,
                     Integer ano, CorEnum cor, Integer qtdPortas,
-                    Double km, CidadeUfEnum cidadeUf, TipoCambioEnum tpCambio,
+                    Integer km, CidadeUfEnum cidadeUf, TipoCambioEnum tpCambio,
                     TipoCarroceriaEnum tpCarroceria, TipoCombustivelEnum tpCombustivel,
                     AfirmacaoEnum pgtoLicenca, AfirmacaoEnum pgtoIpva, AfirmacaoEnum venda,
                     Double valorAnuncio) {

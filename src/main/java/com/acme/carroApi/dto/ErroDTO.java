@@ -8,10 +8,10 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class ErroDTO {
     private String status;
-    private String codigo;
+    private Integer codigo;
     private String descricao;
 
-    public ErroDTO(String status, String codigo, String descricao) {
+    public ErroDTO(String status, Integer codigo, String descricao) {
         this.status = status;
         this.codigo = codigo;
         this.descricao = descricao;
