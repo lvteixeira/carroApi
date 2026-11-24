@@ -6,9 +6,12 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
@@ -19,10 +22,16 @@ import lombok.Setter;
 @Table(name = "CARRO", schema = "CARRO")
 public class Carro {
     @Id
+    @SequenceGenerator(name = "generator", sequenceName = "SEQ_CARRO", schema = "CARRO", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "generator")
     private Long id;
 
     @Column(name = "MODELO")
     private String modelo;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "ANUNCIANTE")
+    private Cliente anunciante;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "FABRICANTE")
@@ -39,7 +48,10 @@ public class Carro {
     private Integer qtdPortas;
 
     @Column(name = "KM")
-    private Double km;
+    private Integer km;
+
+    @Column(name = "PLACA")
+    private String placa;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "CIDADE_UF")

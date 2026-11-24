@@ -14,7 +14,7 @@ public class DetalheCarroDTO {
     private Long id;
     private CorEnum cor;
     private Integer qtdPortas;
-    private Double km;
+    private Integer km;
     private TipoCambioEnum tpCambio;
     private TipoCarroceriaEnum tpCarroceria;
     private TipoCombustivelEnum tpCombustivel;
@@ -22,7 +22,7 @@ public class DetalheCarroDTO {
     private AfirmacaoEnum pgtoIpva;
 
     public DetalheCarroDTO(Long id, CorEnum cor, Integer qtdPortas,
-                           Double km, TipoCambioEnum tpCambio,
+                           Integer km, TipoCambioEnum tpCambio,
                            TipoCarroceriaEnum tpCarroceria,
                            TipoCombustivelEnum tpCombustivel,
                            AfirmacaoEnum pgtoLicenca,

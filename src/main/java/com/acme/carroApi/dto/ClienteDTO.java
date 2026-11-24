@@ -9,13 +9,11 @@ import lombok.NoArgsConstructor;
 public class ClienteDTO {
     private Long id;
     private SituacaoEnum situacao;
-    private String cpf;
-    private String cnpj;
+    private String documento;
 
-    public ClienteDTO(Long id, SituacaoEnum situacao, String cpf, String cnpj) {
+    public ClienteDTO(Long id, SituacaoEnum situacao, String documento) {
         this.id = id;
         this.situacao = situacao;
-        this.cpf = cpf;
-        this.cnpj = cnpj;
+        this.documento = documento;
     }
 }
