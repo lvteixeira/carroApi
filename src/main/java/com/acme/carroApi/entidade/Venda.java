@@ -23,7 +23,7 @@ import lombok.Setter;
 public class Venda {
     @Id
     @SequenceGenerator(name = "generator", sequenceName = "SEQ_VENDA", schema = "CARRO", allocationSize = 1)
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "generator")
+    @GeneratedValue(strategy = GenerationType.AUTO, generator = "generator")
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)

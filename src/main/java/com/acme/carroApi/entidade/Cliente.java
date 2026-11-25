@@ -20,7 +20,7 @@ import lombok.Setter;
 public class Cliente {
     @Id
     @SequenceGenerator(name = "generator", sequenceName = "SEQ_CLIENTE", schema = "CARRO", allocationSize = 1)
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "generator")
+    @GeneratedValue(strategy = GenerationType.AUTO, generator = "generator")
     private Long id;
 
     @Column(name = "INDIC_ATIVO")
