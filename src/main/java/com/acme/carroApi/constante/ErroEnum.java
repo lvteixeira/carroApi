@@ -14,6 +14,7 @@ public enum ErroEnum {
     ERR_TP_CAMBIO_INVALIDO(104, "ID de tipo de câmbio inválido."),
     ERR_TP_CARROCERIA_INVALIDO(105, "ID de tipo de carroceria inválido."),
     ERR_TP_CMBSTV_INVALIDO(106, "ID de tipo de combustível inválido."),
+    ERR_CARRO_INVALIDO(107, "ID de carro inválido."),
 
     ERR_CARRO_JA_CADASTRADO(1000, "Carro já cadastrado.");
 

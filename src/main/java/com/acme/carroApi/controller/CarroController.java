@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -36,7 +37,7 @@ public class CarroController {
 
     @GetMapping("{id}")
     ResponseEntity<CarroDTO> obterCarroPorId(@PathVariable("id") Long id) throws Exception {
-        LOG.info("BUSCAR CARRO POR ID "+id);
+        LOG.info("BUSCAR CARRO ID "+id);
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(servicoCarro.obterCarroPorId(id));
@@ -49,6 +50,15 @@ public class CarroController {
         servicoCarro.cadastrarCarro(solctCadastroCarro);
         return ResponseEntity
                 .status(HttpStatus.CREATED)
+                .build();
+    }
+
+    @DeleteMapping("{id}")
+    ResponseEntity<Void> removerCarro(@PathVariable("id") Long id) throws Exception {
+        LOG.info("REMOVER CARRO ID "+id);
+        servicoCarro.removerCarro(id);
+        return ResponseEntity
+                .status(HttpStatus.OK)
                 .build();
     }
 }

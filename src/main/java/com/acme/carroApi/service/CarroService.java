@@ -11,7 +11,6 @@ import com.acme.carroApi.dao.FabricanteDAO;
 import com.acme.carroApi.dao.TipoCambioDAO;
 import com.acme.carroApi.dao.TipoCarroceriaDAO;
 import com.acme.carroApi.dao.TipoCombustivelDAO;
-import com.acme.carroApi.dto.ClienteDTO;
 import com.acme.carroApi.dto.carro.CadastroCarroDTO;
 import com.acme.carroApi.dto.carro.CarroDTO;
 import com.acme.carroApi.entidade.Carro;
@@ -23,7 +22,6 @@ import com.acme.carroApi.entidade.TipoCambio;
 import com.acme.carroApi.entidade.TipoCarroceria;
 import com.acme.carroApi.entidade.TipoCombustivel;
 import com.acme.carroApi.exception.CarroApiException;
-import com.acme.carroApi.exception.RegistroInvalidoException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -81,8 +79,8 @@ public class CarroService {
             );
         }
 
-        ClienteDTO clienteAnunciante = clienteDAO
-                .buscarClientePorId(solctCadastroCarro.getIdAnunciante());
+        Cliente clienteAnunciante = clienteDAO
+                .buscarClienteAnunciantePorId(solctCadastroCarro.getIdAnunciante());
 
         if(clienteAnunciante == null) {
             throw new CarroApiException(
@@ -90,14 +88,9 @@ public class CarroService {
             );
         }
 
-        Cliente anunciante = new Cliente();
-        anunciante.setId(clienteAnunciante.getId());
-        anunciante.setDocumento(clienteAnunciante.getDocumento());
-        anunciante.setSituacao(clienteAnunciante.getSituacao());
-
         Carro carro = new Carro();
 
-        carro.setAnunciante(anunciante);
+        carro.setAnunciante(clienteAnunciante);
 
         Fabricante fabricante = fabricanteDAO
                 .buscarFabricantePorIdPorSituacao(solctCadastroCarro.getFabricante(),
@@ -182,5 +175,17 @@ public class CarroService {
         carro.setValorAnuncio(solctCadastroCarro.getValorAnuncio());
 
         carroDAO.save(carro);
+    }
+
+    public void removerCarro(Long idCarro) throws Exception {
+        CarroDTO carro = carroDAO.buscarCarroPorId(idCarro);
+
+        if(carro == null) {
+            throw new CarroApiException(
+                    ErroEnum.ERR_CARRO_INVALIDO.name()
+            );
+        }
+
+        carroDAO.deleteById(carro.getId());
     }
 }
