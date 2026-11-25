@@ -35,5 +35,5 @@ public interface CarroDAO extends JpaRepository<Carro, Long> {
     DetalheCarroDTO visualizarCarro(@Param("id") Long id);
 
     @Query("SELECT c.placa FROM Carro c WHERE c.placa IS NOT NULL AND c.placa = :numeroPlaca")
-    Integer buscarPlacaPorNumero(@Param("numeroPlaca") String numeroPlaca);
+    String buscarPlacaPorNumero(@Param("numeroPlaca") String numeroPlaca);
 }

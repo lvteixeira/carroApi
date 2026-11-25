@@ -72,7 +72,7 @@ public class CarroService {
     }
 
     public void cadastrarCarro(CadastroCarroDTO solctCadastroCarro) throws Exception {
-        Integer placaCadastrada = carroDAO
+        String placaCadastrada = carroDAO
                 .buscarPlacaPorNumero(solctCadastroCarro.getPlaca());
 
         if(placaCadastrada != null) {
