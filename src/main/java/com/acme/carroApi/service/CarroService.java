@@ -23,6 +23,8 @@ import com.acme.carroApi.entidade.TipoCarroceria;
 import com.acme.carroApi.entidade.TipoCombustivel;
 import com.acme.carroApi.exception.CarroApiException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -53,8 +55,8 @@ public class CarroService {
         this.tpCombustivelDAO = tpCombustivelDAO;
     }
 
-    public List<CarroDTO> listarCarros() throws Exception {
-        return carroDAO.listarCarros();
+    public Page<CarroDTO> listarCarros(Pageable paginacao) throws Exception {
+        return carroDAO.listarCarros(paginacao);
     }
 
     public CarroDTO obterCarroPorId(Long idCarro) throws Exception {
