@@ -12,4 +12,8 @@ public interface ClienteDAO extends JpaRepository<Cliente, Long> {
     @Query("SELECT new com.acme.carroApi.dto.ClienteDTO(c.id, c.situacao, c.documento) FROM Cliente c "+
     "WHERE c.id = :id")
     ClienteDTO buscarClientePorId(@Param("id") Long idCliente);
+
+    @Query("SELECT c FROM Cliente c "+
+    "WHERE c.id = :id")
+    Cliente buscarClienteAnunciantePorId(@Param("id") Long idCliente);
 }
