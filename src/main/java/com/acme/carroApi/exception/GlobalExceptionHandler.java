@@ -28,10 +28,10 @@ public class GlobalExceptionHandler {
                 .map(item -> item.getDefaultMessage())
                 .collect(Collectors.joining("\n"));
 
-        ErroDTO erroDTO = new ErroDTO();
-        erroDTO.setCodigo(ErroEnum.ERR_VALIDACAO_PAYLOAD.getCodigo());
-        erroDTO.setDescricao(ErroEnum.ERR_VALIDACAO_PAYLOAD.getDescricao()+"\n"+erroValidacao);
-        erroDTO.setStatus("ERRO");
+        ErroDTO erroDTO = new ErroDTO(
+                ErroEnum.ERR_VALIDACAO_PAYLOAD.name(),
+                erroValidacao
+        );
 
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)

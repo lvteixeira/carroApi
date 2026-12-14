@@ -23,4 +23,11 @@ public class ErroDTO {
         this.codigo = e.getCodigo();
         this.descricao = e.getDescricao();
     }
+
+    public ErroDTO(String message, String erroValidacao) {
+        ErroEnum e = ErroEnum.valueOf(message);
+        this.status = "ERRO";
+        this.codigo = e.getCodigo();
+        this.descricao = e.getDescricao()+"\n"+erroValidacao;
+    }
 }

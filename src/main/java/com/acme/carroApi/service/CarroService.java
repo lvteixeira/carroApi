@@ -27,9 +27,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.Objects;
-
 @Service
 public class CarroService {
     private final CarroDAO carroDAO;
@@ -62,7 +59,7 @@ public class CarroService {
     public CarroDTO obterCarroPorId(Long idCarro) throws Exception {
         CarroDTO carro = carroDAO.buscarCarroPorId(idCarro);
 
-        if(Objects.isNull(carro)) {
+        if(carro == null) {
             throw new CarroApiException(
                     ErroEnum.REG_INVLD.name()
             );
