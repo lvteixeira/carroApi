@@ -1,0 +1,16 @@
+FROM bellsoft/liberica-runtime-container:jdk-17-slim-musl
+
+WORKDIR /app
+
+COPY .mvn/ .mvn/
+COPY mvnw pom.xml ./
+COPY src ./src
+
+RUN chmod +x mvnw
+RUN ls -al ./src
+
+RUN ./mvnw clean package -DskipTests
+
+EXPOSE 8080
+
+CMD ["java", "-jar", "target/carroApi-0.0.1-SNAPSHOT.jar"]
