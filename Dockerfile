@@ -7,7 +7,6 @@ COPY mvnw pom.xml ./
 COPY src ./src
 
 RUN chmod +x mvnw
-RUN ls -al ./src
 
 RUN ./mvnw clean package -DskipTests
 

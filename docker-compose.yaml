@@ -1,0 +1,35 @@
+services:
+  web:
+    container_name: api
+    build: .
+    ports:
+      - "8080:8080"
+
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_DATASOURCE_URL: jdbc:oracle:thin:@//oradb:1521/XE
+      SPRING_DATASOURCE_USERNAME: CARRO
+      SPRING_DATASOURCE_PASSWORD: 123
+      JWT_USER: carroApi
+      JWT_PASS: carro123
+      JWT_SECRET: jwtsecret999
+      JWT_EXPIRATION: 300000
+      HIKARI_INIT_FAIL_TO: 60000
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    container_name: oradb
+    image: lzndeveloper/carroapi:db
+    environment:
+      ORACLE_PASSWORD: 123
+    ports:
+      - "1521:1521"
+    healthcheck:
+      test: ["CMD", "./healthcheck.sh"]
+      interval: 30s
+      timeout: 30s
+      retries: 5
+      start_period: 800s
