@@ -1,5 +1,6 @@
 package com.acme.carroApi.controller;
 
+import com.acme.carroApi.dto.carro.AtualizarCarroDTO;
 import com.acme.carroApi.dto.carro.CadastroCarroDTO;
 import com.acme.carroApi.dto.carro.CarroDTO;
 import com.acme.carroApi.service.CarroService;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -62,6 +64,16 @@ public class CarroController {
     ResponseEntity<Void> removerCarro(@PathVariable("id") Long id) throws Exception {
         LOG.info("REMOVER CARRO ID "+id);
         servicoCarro.removerCarro(id);
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .build();
+    }
+
+    @PutMapping("{id}")
+    ResponseEntity<Void> atualizarCarro(@PathVariable("id") Long id, @RequestBody @Valid
+                                        AtualizarCarroDTO solctAtualizarCarro) throws Exception {
+        LOG.info("ATUALIZAR CARRO ID "+id);
+        servicoCarro.atualizarCarro(id, solctAtualizarCarro);
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .build();
