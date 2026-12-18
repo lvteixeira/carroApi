@@ -11,6 +11,7 @@ import com.acme.carroApi.dao.FabricanteDAO;
 import com.acme.carroApi.dao.TipoCambioDAO;
 import com.acme.carroApi.dao.TipoCarroceriaDAO;
 import com.acme.carroApi.dao.TipoCombustivelDAO;
+import com.acme.carroApi.dto.carro.AtualizarCarroDTO;
 import com.acme.carroApi.dto.carro.CadastroCarroDTO;
 import com.acme.carroApi.dto.carro.CarroDTO;
 import com.acme.carroApi.entidade.Carro;
@@ -186,5 +187,110 @@ public class CarroService {
         }
 
         carroDAO.deleteById(carro.getId());
+    }
+
+    public void atualizarCarro(Long id, AtualizarCarroDTO solctAtualizarCarro) throws Exception {
+        Carro carro = carroDAO
+                .buscarCarroPorIdAlterarCarro(id);
+
+        if(carro == null) {
+            throw new CarroApiException(
+                    ErroEnum.ERR_CARRO_INVALIDO.name()
+            );
+        }
+
+        Cliente clienteAnunciante = clienteDAO
+                .buscarClienteAnunciantePorId(solctAtualizarCarro.getIdAnunciante());
+
+        if(clienteAnunciante == null) {
+            throw new CarroApiException(
+                    ErroEnum.ERR_CLIENTE_INVALIDO.name()
+            );
+        }
+
+        carro.setAnunciante(clienteAnunciante);
+
+        Fabricante fabricante = fabricanteDAO
+                .buscarFabricantePorIdPorSituacao(solctAtualizarCarro.getFabricante(),
+                        SituacaoEnum.A);
+
+        if(fabricante == null) {
+            throw new CarroApiException(
+                    ErroEnum.ERR_FABRICANTE_INVALIDO.name()
+            );
+        }
+
+        carro.setFabricante(fabricante);
+
+        Cor cor = corDAO
+                .buscarCorPorIdPorSituacao(solctAtualizarCarro.getCor(),
+                        SituacaoEnum.A);
+
+        if(cor == null) {
+            throw new CarroApiException(
+                    ErroEnum.ERR_COR_INVALIDO.name()
+            );
+        }
+
+        carro.setCor(cor);
+
+        CidadeUf cidadeUf = cidadeUfDAO
+                .buscarCidadeUfPorIdPorSituacao(solctAtualizarCarro.getCidadeUf(),
+                        SituacaoEnum.A);
+
+        if(cidadeUf == null) {
+            throw new CarroApiException(
+                    ErroEnum.ERR_CDD_UF_INVALIDO.name()
+            );
+        }
+
+        carro.setCidadeUf(cidadeUf);
+
+        TipoCambio tpCambio = tpCambioDAO
+                .buscarTpCambioPorIdPorSituacao(solctAtualizarCarro.getTpCambio(),
+                        SituacaoEnum.A);
+
+        if(tpCambio == null) {
+            throw new CarroApiException(
+                    ErroEnum.ERR_TP_CAMBIO_INVALIDO.name()
+            );
+        }
+
+        carro.setTpCambio(tpCambio);
+
+        TipoCarroceria tpCarroceria = tpCarroceriaDAO
+                .buscarTpCarroceriaPorIdPorSituacao(solctAtualizarCarro.getTpCarroceria(),
+                        SituacaoEnum.A);
+
+        if(tpCarroceria == null) {
+            throw new CarroApiException(
+                    ErroEnum.ERR_TP_CARROCERIA_INVALIDO.name()
+            );
+        }
+
+        carro.setTpCarroceria(tpCarroceria);
+
+        TipoCombustivel tpCombustivel = tpCombustivelDAO
+                .buscarTpCombustivelPorIdPorSituacao(solctAtualizarCarro.getTpCombustivel(),
+                        SituacaoEnum.A);
+
+        if(tpCombustivel == null) {
+            throw new CarroApiException(
+                    ErroEnum.ERR_TP_CMBSTV_INVALIDO.name()
+            );
+        }
+
+        carro.setTpCombustivel(tpCombustivel);
+
+        carro.setModelo(solctAtualizarCarro.getModelo());
+        carro.setAno(solctAtualizarCarro.getAno());
+        carro.setQtdPortas(solctAtualizarCarro.getQtdPortas());
+        carro.setKm(solctAtualizarCarro.getKm());
+        carro.setPlaca(solctAtualizarCarro.getPlaca());
+        carro.setPgtoLicenca(solctAtualizarCarro.getPgtoLicenca());
+        carro.setPgtoIpva(solctAtualizarCarro.getPgtoIpva());
+        carro.setValorAnuncio(solctAtualizarCarro.getValorAnuncio());
+
+        carroDAO.save(carro);
     }
 }
