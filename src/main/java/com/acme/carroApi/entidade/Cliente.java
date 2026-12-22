@@ -23,6 +23,15 @@ public class Cliente {
     @GeneratedValue(strategy = GenerationType.AUTO, generator = "generator")
     private Long id;
 
+    @Column(name = "NOME")
+    private String nome;
+
+    @Column(name = "TELEFONE")
+    private Long telefone;
+
+    @Column(name = "ENDERECO")
+    private String endereco;
+
     @Column(name = "INDIC_ATIVO")
     @Enumerated(EnumType.STRING)
     private SituacaoEnum situacao;
